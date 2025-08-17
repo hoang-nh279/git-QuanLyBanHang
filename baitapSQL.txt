@@ -1,0 +1,108 @@
+Bước 1: Xác định các thực thể
+
+Trong hình có 5 thực thể chính (hình chữ nhật):
+
+PHIEUXUAT (SoPX, NgayXuat)
+
+PHIEUNHAP (SoPN, NgayNhap)
+
+VATTU (MaVTU, TenVTU)
+
+DONDH (SoDH, NgayDH)
+
+NHACC (MaNCC, TenNCC, DiaChi, SDT)
+Bước 2: Xác định các mối quan hệ
+Quan hệ N–M (nhiều–nhiều) → Tạo bảng trung gian
+
+Chi tiết phiếu xuất (PHIEUXUAT – VATTU)
+
+Thuộc tính: DGXuat, SLXuat
+
+Bảng: CHITIET_PHIEUXUAT(SoPX, MaVTU, DGXuat, SLXuat)
+
+Chi tiết phiếu nhập (VATTU – PHIEUNHAP)
+
+Thuộc tính: DGNhap, SLNhap
+
+Bảng: CHITIET_PHIEUNHAP(SoPN, MaVTU, DGNhap, SLNhap)
+
+Chi tiết đơn đặt hàng (VATTU – DONDH)
+
+Không có thuộc tính riêng trong ERD
+
+Bảng: CHITIET_DONDH(SoDH, MaVTU)
+
+Quan hệ 1–N (một–nhiều)
+
+Cung cấp (NHACC – DONDH)
+
+1 nhà cung cấp có nhiều đơn đặt hàng
+
+DONDH chứa khóa ngoại MaNCC
+Bước 3: Thuộc tính đa trị
+
+Trong mô hình này không có thuộc tính đa trị (multi-valued attribute) → không cần tạo bảng mới cho bước này.
+
+Bước 4: Danh sách bảng sau khi chuyển đổi
+
+PHIEUXUAT
+
+SoPX (PK)
+
+NgayXuat
+
+PHIEUNHAP
+
+SoPN (PK)
+
+NgayNhap
+
+VATTU
+
+MaVTU (PK)
+
+TenVTU
+
+DONDH
+
+SoDH (PK)
+
+NgayDH
+
+MaNCC (FK → NHACC)
+
+NHACC
+
+MaNCC (PK)
+
+TenNCC
+
+DiaChi
+
+SDT
+
+CHITIET_PHIEUXUAT
+
+SoPX (PK, FK → PHIEUXUAT)
+
+MaVTU (PK, FK → VATTU)
+
+DGXuat
+
+SLXuat
+
+CHITIET_PHIEUNHAP
+
+SoPN (PK, FK → PHIEUNHAP)
+
+MaVTU (PK, FK → VATTU)
+
+DGNhap
+
+SLNhap
+
+CHITIET_DONDH
+
+SoDH (PK, FK → DONDH)
+
+MaVTU (PK, FK → VATTU)
